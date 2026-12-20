@@ -1,6 +1,6 @@
 # KRminer
 
-GPU miner for Quantus (QTC), Pearl (PRL) and Parano1d (NOID) on NVIDIA RTX 30, 40 and 50 series. Linux x86_64 and HiveOS.
+GPU miner for Quantus (QTC), Pearl (PRL), Parano1d (NOID) and Tenrai (TRAI) on NVIDIA RTX 30, 40 and 50 series. Linux x86_64 and HiveOS.
 Dev fee 1%.
 
 **Website and downloads: [krminer.com](https://krminer.com)**
@@ -14,6 +14,7 @@ Dev fee 1%.
 | Quantus Network (QTC) | Poseidon2 | `-a quantus` (default) | NVIDIA | 1.00% |
 | Pearl (PRL) | pearlhash | `-a pearl` | NVIDIA | 1.00% |
 | Parano1d (NOID) | Poseidon2b | `-a noid` | NVIDIA | 1.00% |
+| Tenrai (TRAI) | TenQ | `-a tenrai` | NVIDIA | 1.00% |
 
 The dev fee targets 1% of mining time (120 s per 200 min). Your pool connection stays open. Once a switch is due and both pools have work, the miner switches after submitting a share to the current pool; it waits at most 120 s more for that share on the developer pool. Extra time on the developer pool postpones the next fee window.
 
@@ -53,6 +54,16 @@ The dev fee targets 1% of mining time (120 s per 200 min). Your pool connection 
 | RTX 5060 Ti `sm_120` | 2692 | **57.3 MH/s** | 96 | 0.60 | 1.0.50 |
 | RTX 3070 `sm_86` | 1650 | **45.7 MH/s** | 107 | 0.43 | 1.0.48 |
 
+**Tenrai** (`-a tenrai`)
+
+| GPU | Core MHz | Rate | GPU W | MH/s per W | Build |
+|---|---:|---:|---:|---:|---|
+| RTX 5080 `sm_120` | 2692 | **7.10 MH/s** | 219 | 0.032 | 1.0.60 |
+| RTX 5070 Ti `sm_120` | 2587 | **6.44 MH/s** | 210 | 0.031 | 1.0.60 |
+| RTX 4070 Ti `sm_89` | 2505 | **3.90 MH/s** | 148 | 0.026 | 1.0.60 |
+| RTX 3070 `sm_86` | 1605 | **3.35 MH/s** | 144 | 0.023 | 1.0.60 |
+| RTX 5060 Ti `sm_120` | 2000 | **3.02 MH/s** | 83 | 0.036 | 1.0.60 |
+
 ## Download
 
 The current version and its checksums are on **[krminer.com](https://krminer.com)**. Every version is kept at
@@ -62,7 +73,7 @@ The current version and its checksums are on **[krminer.com](https://krminer.com
 |---|---|
 | `krminer-<version>.tar.gz` | HiveOS custom miner (flight sheet installation URL) |
 | `krminer-<version>-linux.tar.gz` | Linux x86_64: Ubuntu, RaveOS, mmpOS, minerstat custom miner |
-| `krminer-<version>-win64.zip` | Windows 10 or 11, x64 (`start_quantus.bat`, `start_pearl.bat`, `start_noid.bat`) |
+| `krminer-<version>-win64.zip` | Windows 10 or 11, x64 (`start_quantus.bat`, `start_pearl.bat`, `start_noid.bat`, `start_tenrai.bat`) |
 | `SHA256SUMS` | SHA-256 checksums of the three archives |
 
 The HiveOS package of each version is also attached to the
@@ -84,12 +95,13 @@ cd krminer-<version>-linux
 ./krminer pool -o stratum+tcp://qtc.kryptex.network:7049 -u WALLET/WORKER
 ./krminer pool -a pearl -o stratum+tcp://prl.kryptex.network:7048 -u WALLET.WORKER
 ./krminer pool -a noid -o stratum+tcp://noid.suprnova.cc:3337 -u o1ADDRESS.WORKER
+./krminer pool -a tenrai -o stratum+ssl://hk4.innovpool.com:24243 -u trai1ADDRESS.WORKER
 ```
 
 ### Windows
 
-Unzip `krminer-<version>-win64.zip`, replace WALLET and WORKER in `start_quantus.bat`, `start_pearl.bat` or
-`start_noid.bat` and run it, or run `krminer.exe` with the same options as on Linux.
+Unzip `krminer-<version>-win64.zip`, replace WALLET and WORKER in `start_quantus.bat`, `start_pearl.bat`,
+`start_noid.bat` or `start_tenrai.bat` and run it, or run `krminer.exe` with the same options as on Linux.
 
 ### HiveOS
 
@@ -108,10 +120,18 @@ Flight sheet with a custom miner: see [hiveos.md](hiveos.md).
 | Pearl | AlphaPool | `stratum+tcp://us1.alphapool.tech:5571` | none | `WALLET.WORKER` |
 | Pearl | F2Pool | `stratum+tcp://pearl.f2pool.com:5500` | none | `ACCOUNT.WORKER` (F2Pool account) |
 | Parano1d | Suprnova | `stratum+tcp://noid.suprnova.cc:3337` | `stratum+ssl://noid.suprnova.cc:3341` | `o1ADDRESS.WORKER` |
+| Tenrai | InnovPool | none (TLS only) | `stratum+ssl://hk4.innovpool.com:24243` | `trai1ADDRESS.WORKER` |
 
 Parano1d supports pool mining and `krminer benchmark -a noid`. The aliases `-a parano1d`
 and `-a poseidon2b` also select NOID. Use an address beginning with `o1`; the local-node
 command is not available for this algorithm.
+
+Tenrai supports pool mining and `krminer benchmark -a tenrai`. The aliases `-a tenq` and
+`-a trai` also select it. Use an address beginning with `trai1`. Tenrai pools take TLS only,
+so the pool URL starts with `stratum+ssl://`. A GPU needs 2.5 GB of free video memory. The hash
+rate follows the memory clock: leave `--gpu-memory-clock` out for Tenrai, and lower the core
+clock with `--gpu-core-clock` to save power. The local-node command is not available for this
+algorithm.
 
 ## Options
 
@@ -135,5 +155,6 @@ LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE SOFTWARE OR IT
 Third-party components keep their own licenses: parts of KRminer come from
 [Quantus-Network/quantus-miner](https://github.com/Quantus-Network/quantus-miner) (Apache License 2.0,
 [third-party/quantus-miner.LICENSE](third-party/quantus-miner.LICENSE)). Parano1d hash constants and reference
-material retain their [Apache License 2.0 notice](third-party/parano1d.LICENSE). The bundled cudarc loader keeps its
-MIT/Apache licenses.
+material retain their [Apache License 2.0 notice](third-party/parano1d.LICENSE). The TenQ reference
+implementation of the Tenrai node retains its [Apache License 2.0 notice](third-party/tenrai.LICENSE). The bundled
+cudarc loader keeps its MIT/Apache licenses.
