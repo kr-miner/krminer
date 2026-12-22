@@ -96,7 +96,7 @@ cd krminer-<version>-linux
 ./krminer pool -o stratum+tcp://qtc.kryptex.network:7049 -u WALLET/WORKER
 ./krminer pool -a pearl -o stratum+tcp://prl.kryptex.network:7048 -u WALLET.WORKER
 ./krminer pool -a noid -o stratum+tcp://noid.suprnova.cc:3337 -u o1ADDRESS.WORKER
-./krminer pool -a tenrai -o stratum+ssl://hk4.innovpool.com:24243 -u trai1ADDRESS.WORKER
+./krminer pool -a tenrai -o stratum+ssl://trai.suprnova.cc:8686 -u trai1ADDRESS.WORKER
 ```
 
 ### Windows
@@ -121,7 +121,7 @@ Flight sheet with a custom miner: see [hiveos.md](hiveos.md).
 | Pearl | AlphaPool | `stratum+tcp://us1.alphapool.tech:5571` | none | `WALLET.WORKER` |
 | Pearl | F2Pool | `stratum+tcp://pearl.f2pool.com:5500` | none | `ACCOUNT.WORKER` (F2Pool account) |
 | Parano1d | Suprnova | `stratum+tcp://noid.suprnova.cc:3337` | `stratum+ssl://noid.suprnova.cc:3341` | `o1ADDRESS.WORKER` |
-| Tenrai | InnovPool | none (TLS only) | `stratum+ssl://hk4.innovpool.com:24243` | `trai1ADDRESS.WORKER` |
+| Tenrai | Suprnova | none (TLS only) | `stratum+ssl://trai.suprnova.cc:8686` | `trai1ADDRESS.WORKER` |
 
 Parano1d supports pool mining and `krminer benchmark -a noid`. The aliases `-a parano1d`
 and `-a poseidon2b` also select NOID. Use an address beginning with `o1`; the local-node

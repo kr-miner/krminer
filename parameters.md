@@ -23,7 +23,7 @@ login. Suprnova endpoints are `stratum+tcp://noid.suprnova.cc:3337` and
 CPU, WGPU and local-node modes are unavailable for NOID. `--pearl-stratum` applies only to Pearl.
 
 Tenrai uses `-a tenrai` (aliases `tenq`, `trai`) with a `trai1ADDRESS.WORKER` login. Its pools
-take TLS only, for example `stratum+ssl://hk4.innovpool.com:24243` (InnovPool). Pool mining and
+take TLS only, for example `stratum+ssl://trai.suprnova.cc:8686` (Suprnova). Pool mining and
 `benchmark` on NVIDIA are supported, on GPUs with 2.5 GB of free video memory. Tenrai's hash rate
 follows the memory clock, so leave `--gpu-memory-clock` out for it.
 

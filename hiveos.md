@@ -22,7 +22,7 @@ and passes `-a noid` to the miner.
 
 For **Tenrai (TRAI)**, select `tenq` as the hash algorithm, use
 `trai1ADDRESS.%WORKER_NAME%` as the wallet template, and set the pool URL to
-`stratum+ssl://hk4.innovpool.com:24243`. Tenrai pools take TLS only, so the pool URL
+`stratum+ssl://trai.suprnova.cc:8686`. Tenrai pools take TLS only, so the pool URL
 needs its `stratum+ssl://` prefix. The wrapper also accepts `tenrai` and `trai`
 and passes `-a tenrai` to the miner. Leave the memory clock unlocked in the
 overclocking profile: Tenrai's hash rate follows it.
